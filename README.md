@@ -46,3 +46,74 @@ The React UI uses live MySQL products, JWT authentication, a persistent customer
 ## Deployment caveats
 
 This is a coursework/development backend. It has no payment integration, production email reset delivery, distributed rate limiting, server-side logout/revocation of individual JWTs, or deployment monitoring. Do not expose it publicly without configuring those controls. Legacy admin Orders CRUD is retained for the instructor CRUD requirement; customers should purchase exclusively via `/orders/checkout`.
+
+## SheShop — GitHub Demo Setup
+
+This repository contains the NestJS backend, React customer storefront, Admin Portal, and a separate MySQL demo database.
+
+### Requirements
+
+- Node.js and npm
+- MySQL 8.0 or later
+- Git (if cloning the repository)
+
+Docker is not required.
+
+### 1. Install dependencies
+
+Open a terminal inside the project folder.
+
+Run `npm ci` to install the backend dependencies.
+
+Then open the `frontend` folder and run `npm ci` to install the React dependencies.
+
+### 2. Import the demo database
+
+Import `database/sheshop_github_demo.sql` into MySQL using the MySQL command-line client.
+
+The SQL file creates a separate database named `sheshop_github_demo` containing:
+
+- 30 products
+- 10 categories
+- One demo administrator account
+- All 7 application tables and their relationships
+
+Customer accounts, shopping carts, orders, and password-reset records are initially empty.
+
+Import the SQL file into a fresh demo database only. Do not import it into your existing personal SheShop database.
+
+### 3. Configure environment files
+
+Copy `.env.example` to `.env` in the backend project folder.
+
+Set your local MySQL username and password. Keep the database name as `sheshop_github_demo` and replace the example `JWT_SECRET` with a private random secret.
+
+In the frontend folder, copy `.env.example` to `.env`.
+
+Never commit either private `.env` file to GitHub.
+
+### 4. Start SheShop
+
+From the project root, run `npm run dev:all`.
+
+Open:
+
+- Customer Storefront: http://localhost:5173
+- Admin Portal: http://localhost:5173/admin
+- Backend API: http://localhost:3000
+
+### 5. Demo Administrator Login
+
+**Email:** `admin-test@example.com`
+
+**Password:** `SheShopDemo!2026`
+
+These credentials are intended only for testing the local demo database. Do not use them on a public deployment.
+
+### 6. Test the Application
+
+Log in as the demo administrator to manage products, categories, users, and orders.
+
+To test the customer experience, create a new customer account through the storefront, add products to the cart, and complete checkout.
+
+The demo database is independent of the developer's private database.
